@@ -5,8 +5,14 @@ on:
     tags:
       - '*'
 
+permissions:
+  contents: read
+
 jobs:
   release:
+    permissions:
+      # Uploading binaries to the release requires write access to contents.
+      contents: write
     strategy:
       matrix:
         include:
