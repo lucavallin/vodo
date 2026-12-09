@@ -1,5 +1,4 @@
 use log::info;
-use rand::Rng;
 use std::net::{Ipv4Addr, UdpSocket};
 
 use crate::{
@@ -80,7 +79,7 @@ fn lookup(
 
     let mut packet = DnsPacket::new();
 
-    packet.header.id = rand::thread_rng().gen();
+    packet.header.id = rand::random();
     packet.header.questions = 1;
     packet.header.recursion_desired = true;
     packet
